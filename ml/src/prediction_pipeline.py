@@ -112,10 +112,12 @@ def preprocess_input(df):
         errors="ignore"
     )
 
-    # One Hot Encoding
+    # One Hot Encode without dropping the first category so single-row and
+    # partial-batch inputs retain their actual categorical values when aligned
+    # to feature_columns (missing reference categories stay 0).
     df = pd.get_dummies(
         df,
-        drop_first=True
+        drop_first=False
     )
 
     # Add missing columns
